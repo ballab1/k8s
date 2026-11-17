@@ -1242,6 +1242,7 @@ function k8s::verify_dbms() {
     {
       "$KUBECTL" exec "$pod_name" --namespace "$NAMESPACE" -- sh -c "\
           psql -h '$POSTGRES_HOST' -U postgres -c 'DROP DATABASE grafana;';
+          psql -h '$POSTGRES_HOST' -U postgres -c 'DROP DATABASE jenkins;';
           psql -h '$POSTGRES_HOST' -U postgres -c 'DROP DATABASE kafka;';
           psql -h '$POSTGRES_HOST' -U postgres -c 'DROP DATABASE money;';
           psql -h '$POSTGRES_HOST' -U postgres -c 'DROP DATABASE pgadmin4;';

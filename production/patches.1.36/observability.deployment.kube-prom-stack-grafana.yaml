@@ -8,6 +8,9 @@ spec:
       - name: grafana
         image: registry.ubuntu.home/docker.io/grafana/grafana:${GRAFANA_VERSION}
         imagePullPolicy: IfNotPresent
+        env:
+        - name: GF_DATABASE_SSL_MODE
+          value: disable
         ports:
         - containerPort: 3000
           name: http
