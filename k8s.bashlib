@@ -622,7 +622,21 @@ function k8s::enable_microk8s_modules() {
 
     k8s::log_elapsed "${FUNCNAME[0]}"
 }
+# -----------------------------------------------------------------------------------
+function k8s::generate_jenkins_token() {
 
+    # TOKEN lasts for 30 days.
+    TOKEN="$("$KUBECTL" create token default -n jenkins --duration=720h)"
+    echo "$TOKEN" > "${CURRENT}/jenkins_token.inf"
+
+
+    # For a Jenkins installation, generally don't rely on periodically generated service-account tokens.
+    # Since Jenkins runs outside the cluster, a more robust approach is:
+
+    #  - Create a dedicated jenkins service account.
+    #  - Use a manually created long-lived service-account secret, or
+    #  - Use client-certificate authentication via kubeconfig if appropriate for your environment.
+}
 # -----------------------------------------------------------------------------------
 function k8s::generate_token() {
 
@@ -840,6 +854,7 @@ function k8s::reinstall_cluster() {
     k8s::__separator k8s::customize_content
     k8s::__separator k8s::add_new_content
 #    k8s::__separator k8s::install_krew
+    k8s::__separator k8s::generate_jenkins_token
     k8s::__separator k8s::generate_token
     k8s::__separator k8s::capture_config
     k8s::__separator k8s::update_jenkins
