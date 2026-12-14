@@ -636,6 +636,10 @@ function k8s::generate_jenkins_token() {
     #  - Create a dedicated jenkins service account.
     #  - Use a manually created long-lived service-account secret, or
     #  - Use client-certificate authentication via kubeconfig if appropriate for your environment.
+
+    "$KUBECTL" create secret generic crypt-key -n jenkins --from-file=work-stuff.key=$HOME/src/keys/work-stuff.key
+    "$KUBECTL" create secret generic secret-properties -n jenkins --from-file=secret.properties=$HOME/.inf/secret.properties
+
 }
 # -----------------------------------------------------------------------------------
 function k8s::generate_token() {
